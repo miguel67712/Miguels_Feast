@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Miguel's Feast - Order Delicious Food Online</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-utensils"></i>
+                <span>Miguel's Feast</span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#menu" class="nav-link">Menu</a></li>
+                <li><a href="#service" class="nav-link">Service</a></li>
+                <li><a href="#shop" class="nav-link">Shop</a></li>
+            </ul>
+            <div class="nav-right">
+                <button class="search-btn" title="Search meals"><i class="fas fa-search"></i></button>
+                <button class="cart-btn" id="cartBtn" title="View cart"><i class="fas fa-shopping-bag"></i><span class="cart-count" id="cartCount">0</span></button>
+                <button class="auth-login-btn" id="loginNavBtn">Sign In</button>
+                <button class="auth-signup-btn" id="signupNavBtn">Sign Up</button>
+                <button class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <!-- Left Content -->
+            <div class="hero-content">
+                <h1>Order your<br><span>favourite Foods</span></h1>
+                <p>Fresh and tasty carefully curated meals.</p>
+                
+                <div class="order-details">
+                    <div class="price-section">
+                        <span class="price-label">Total order</span>
+                        <span class="price" id="totalPrice">2500 XAF</span>
+                    </div>
+                </div>
+
+                <div class="quantity-btn-group">
+                    <div class="quantity-selector">
+                        <button class="qty-btn" id="minusBtn">−</button>
+                        <input type="number" id="qtyInput" value="1" min="1" max="99">
+                        <button class="qty-btn" id="plusBtn">+</button>
+                    </div>
+                    <button class="buy-now-btn" id="buyNowBtn">
+                        Buy Now
+                    </button>
+                </div>
+
+                <!-- Product Carousel -->
+                <div class="choose-meal-section">
+                    <div class="products-carousel">
+                        <button class="carousel-btn prev" id="prevBtn"><i class="fas fa-chevron-left"></i></button>
+                        <div class="products-wrapper" id="productsWrapper">
+                            <div class="product-card" data-id="burger" data-price="2500" data-name="Burger" data-image="public/burger.jpg">
+                                <img src="public/burger.jpg" alt="Burger">
+                                <span class="product-name">Burger</span>
+                                <span class="product-price">2500 XAF</span>
+                            </div>
+                            <div class="product-card" data-id="pizza" data-price="3500" data-name="Pizza" data-image="public/pizza.jpg">
+                                <img src="public/pizza.jpg" alt="Pizza">
+                                <span class="product-name">Pizza</span>
+                                <span class="product-price">3500 XAF</span>
+                            </div>
+                            <div class="product-card active" data-id="salad" data-price="2000" data-name="Salad" data-image="public/salad.jpg">
+                                <img src="public/salad-card.jpg" alt="Salad">
+                                <span class="product-name">Salad</span>
+                                <span class="product-price">2000 XAF</span>
+                            </div>
+                            <div class="product-card" data-id="pasta" data-price="3000" data-name="Pasta" data-image="public/pasta.jpg">
+                                <img src="public/pasta.jpg" alt="Pasta">
+                                <span class="product-name">Pasta</span>
+                                <span class="product-price">3000 XAF</span>
+                            </div>
+                            <div class="product-card" data-id="sushi" data-price="4500" data-name="Sushi" data-image="public/sushi.jpg">
+                                <img src="public/sushi.jpg" alt="Sushi">
+                                <span class="product-name">Sushi</span>
+                                <span class="product-price">4500 XAF</span>
+                            </div>
+                            <div class="product-card" data-id="tacos" data-price="2800" data-name="Tacos" data-image="public/tacos.jpg">
+                                <img src="public/tacos.jpg" alt="Tacos">
+                                <span class="product-name">Tacos</span>
+                                <span class="product-price">2800 XAF</span>
+                            </div>
+                        </div>
+                        <button class="carousel-btn next" id="nextBtn"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Image Section -->
+            <div class="hero-image">
+                <div class="background-shape"></div>
+                <div class="food-image-container">
+                    <img src="public/salad.jpg" alt="Main Food" class="main-food-image" id="mainFoodImage">
+                    <div class="food-tag" id="foodTag">
+                        <div class="tag-content">
+                            <span class="food-name" id="foodTagName">Salad</span>
+                            <div class="tag-bottom">
+                                <div class="food-rating">
+                                    <i class="fas fa-star"></i> 4.7
+                                </div>
+                                <div class="food-time">
+                                    <i class="fas fa-clock"></i> 10-18 mins
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="decoration-element deco-1">🍅</div>
+                <div class="decoration-element deco-2">🌶️</div>
+                <div class="decoration-element deco-3">🍃</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Shopping Cart</h2>
+                <button class="close-btn" id="closeCartBtn">&times;</button>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <p class="empty-cart">Your cart is empty</p>
+            </div>
+            <div class="modal-footer">
+                <div class="cart-total">
+                    <span>Total:</span>
+                    <span id="cartTotal">0 XAF</span>
+                </div>
+                <button class="checkout-btn" id="checkoutBtn">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content auth-modal">
+            <div class="modal-header">
+                <h2>Sign In</h2>
+                <button class="close-btn" id="closeLoginBtn">&times;</button>
+            </div>
+            <form class="auth-form" id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <input type="email" id="loginEmail" placeholder="your@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="submit-btn">Sign In</button>
+            </form>
+            <p class="auth-switch">Don't have an account? <button type="button" id="switchToSignup" class="link-btn">Sign Up</button></p>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal" id="signupModal">
+        <div class="modal-content auth-modal">
+            <div class="modal-header">
+                <h2>Create Account</h2>
+                <button class="close-btn" id="closeSignupBtn">&times;</button>
+            </div>
+            <form class="auth-form" id="signupForm">
+                <div class="form-group">
+                    <label for="signupName">Full Name</label>
+                    <input type="text" id="signupName" placeholder="Your name" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupEmail">Email Address</label>
+                    <input type="email" id="signupEmail" placeholder="your@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupPassword">Password</label>
+                    <input type="password" id="signupPassword" placeholder="Create a password" required>
+                </div>
+                <button type="submit" class="submit-btn">Create Account</button>
+            </form>
+            <p class="auth-switch">Already have an account? <button type="button" id="switchToLogin" class="link-btn">Sign In</button></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
